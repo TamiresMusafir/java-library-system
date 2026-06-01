@@ -37,6 +37,18 @@ Projeto desenvolvido para praticar Programação Orientada a Objetos em Java.
 - Java
 - Programação Orientada a Objetos (POO)
 
+## Estrutura
+
+    ├── model/
+    │    ├── user/
+    │    ├── material/
+    │    └── interfaces/
+    │
+    ├── service/
+    │    └── Library.java
+    │
+    └── Main.java
+
 ## Autor
 
 Tamires Barbosa
