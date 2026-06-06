@@ -1,6 +1,7 @@
 package service;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.HashMap;
 
 import model.material.*;
 import model.user.*;
@@ -8,13 +9,19 @@ import model.user.*;
 public class Library {
     ArrayList<Material> materials = new ArrayList<>();
     ArrayList<User> users = new ArrayList<>();
+    HashMap<String, User> usersKey = new HashMap<>();
 
     public void addMaterial(Material material){
         materials.add(material);
     }
 
     public void addUser(User user){
+        if(usersKey.containsKey(user.getEmail().toLowerCase())){
+            System.out.println("Error! The email " + user.getEmail().toLowerCase() + " is already registred.");
+            return;
+        }
         users.add(user);
+        usersKey.put(user.getEmail().toLowerCase(), user);
     }
 
     public void showMaterials(){
@@ -71,6 +78,7 @@ public class Library {
 
             if(user.getName().equalsIgnoreCase(name)){
                 it.remove();
+                usersKey.remove(user.getEmail().toLowerCase());
                 System.out.println("User removed.");
                 found = 1;
             }
@@ -111,36 +119,29 @@ public class Library {
         }
     }
 
-    public void consultUser(String name){
-        Iterator<User> it = users.iterator();
-        int found = 0;
+    public void consultUser(String email){
+        
+        User user = usersKey.get(email.toLowerCase());
 
-        while(it.hasNext() && found == 0){
-            User user = it.next();
-
-            if(user.getName().equalsIgnoreCase(name)){
-                found = 1;
-
-                System.out.println("Name: " + user.getName());
-                System.out.println("Email: " + user.getEmail());
-
-                if(user instanceof Student){
-                    Student student = (Student) user;
-                    System.out.println("Role: Student");
-                    System.out.println("Registration: " + student.getRegistration());
-                }
-                else if(user instanceof Professor){
-                    Professor professor = (Professor) user;
-                    System.out.println("Role: Student");
-                    System.out.println("Department: " + professor.getDepartment());
-                }
-                else if (user instanceof Guest) 
-                    System.out.println("Role: Guest");
-            }
-        }
-
-        if (found == 0) {
+        if(user == null){
             System.out.println("User not found.");
+            return;
         }
+        
+        System.out.println("Name: " + user.getName());
+        System.out.println("Email: " + user.getEmail());
+
+        if(user instanceof Student){
+            Student student = (Student) user;
+            System.out.println("Role: Student");
+            System.out.println("Registration: " + student.getRegistration());
+        }
+        else if(user instanceof Professor){
+            Professor professor = (Professor) user;
+            System.out.println("Role: Student");
+            System.out.println("Department: " + professor.getDepartment());
+        }
+        else if (user instanceof Guest) 
+            System.out.println("Role: Guest");
     }
 }
