@@ -77,4 +77,63 @@ public class Library {
         if(found == 0)
             System.out.println("User not found.");
     }
+
+    public void consultMaterial(String name){
+        Iterator<Material> it = materials.iterator();
+        int found = 0;
+
+        while(it.hasNext() && found == 0){
+            Material material = it.next();
+
+            if(material.getName().equalsIgnoreCase(name)){
+                found = 1;
+
+                System.out.println("Title: " + material.getTitle());
+                System.out.println("Author: " + material.getAuthor());
+                System.out.println("Quantity: " + material.getQuantity());
+
+                if(material instanceof Book){
+                    System.out.println("Type: Book");
+                    System.out.println("Genre: " + book.getGenre());
+                }
+                else if(material instanceof ComicBook){
+                    System.out.println("Type: Comic book");
+                    System.out.println("Genre: " + comicbook.getGenre());
+                }
+            }
+        }
+
+        
+    }
+
+    public void consultUser(String name){
+        Iterator<User> it = users.iterator();
+        int found = 0;
+
+        while(it.hasNext() && found == 0){
+            User user = it.next();
+
+            if(user.getName().equalsIgnoreCase(name)){
+                found = 1;
+
+                System.out.println("Name: " + user.getName());
+                System.out.println("Email: " + user.getEmail());
+
+                if(user instanceof Student){
+                    System.out.println("Role: Student");
+                    System.out.println("Registration: " + student.getRegistration());
+                }
+                else if(user instanceof Professor){
+                    System.out.println("Role: Student");
+                    System.out.println("Department: " + professor.getDepartment());
+                }
+                else if (user instanceof Guest) 
+                    System.out.println("Role: Guest");
+            }
+        }
+
+        if (found == 0) {
+            System.out.println("User not found.");
+        }
+    }
 }

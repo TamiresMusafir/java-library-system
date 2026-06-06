@@ -9,16 +9,18 @@ public class Main{
         Library library = new Library();
         int op = 0;
 
-        while(op != 7){
+        while(op != 9){
             System.out.println("Welcome to the Library System!");
             System.out.println("Write what you want to do:");
             System.out.println("1. Add Material");
             System.out.println("2. View Materials");
             System.out.println("3. Remove Material");
-            System.out.println("4. Add User");
-            System.out.println("5. View Users");
-            System.out.println("6. Remove User");
-            System.out.println("7. Exit");
+            System.out.println("4. Consult Material");
+            System.out.println("5. Add User");
+            System.out.println("6. View Users");
+            System.out.println("7. Remove User");
+            System.out.println("8. Consult Material");
+            System.out.println("9. Exit");
             op = scanner.nextInt();
 
             switch(op){
@@ -59,13 +61,17 @@ public class Main{
                     library.showMaterials();
                     break;
 
+                case 4:
+
+                    break;
+
                 case 3:
                     System.out.prinln("Enter the name of the material to remove: ");
                     String removeMaterial = scanner.nextLine();
                     library.removeMaterial(removeMaterial);
                     break;
 
-                case 4:
+                case 5:
                     System.out.println("Enter user role (Student / Professor / Guest):");
                     String userRole = scanner.nextLine();
 
@@ -96,14 +102,19 @@ public class Main{
                     }
                     break;
 
-                cass 5:
+                cass 6:
                     library.showUsers();
                     break;
 
-                case 6:
+                case 7:
                     System.out.println("Enter the name of the user to remove: ");
                     String removeUser = scanner.nextLine();
                     library.removeUser(removeUser);
+                    break;
+                
+                case 8:
+
+                    break;
             }
         }
         
