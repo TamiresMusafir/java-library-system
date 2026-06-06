@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import service.Library; 
+
 import model.material.*;
 import model.user.*;
 
@@ -117,7 +118,7 @@ public class Main{
                     break;
                 
                 case 8:
-                    System.out.println("\nEnter the name of the user to consult: ");
+                    System.out.println("\nEnter the email of the user to consult: ");
                     String consultUser = scanner.nextLine();
                     library.consultUser(consultUser);
                     break;
