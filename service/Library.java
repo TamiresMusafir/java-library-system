@@ -1,7 +1,9 @@
 package service;
 import java.util.ArrayList;
-import model.material.Material;
-import model.user.User;
+import java.util.Iterator;
+
+import model.material.*;
+import model.user.*;
 
 public class Library {
     ArrayList<Material> materials = new ArrayList<>();
@@ -19,13 +21,13 @@ public class Library {
         Iterator<Material> it = materials.iterator();
 
         if(materials.isEmpty()){
-            System.out.println("No materials found.")
+            System.out.println("No materials found.");
             return;
         }
 
         while(it.hasNext()){
             Material material = it.next();
-            System.out.println(material.getName());
+            System.out.println(material.getTitle());
         }
     }
 
@@ -47,17 +49,17 @@ public class Library {
         Iterator<Material> it = materials.iterator();
         int found = 0;
 
-        while(it.hasNext() && found = 0){
+        while(it.hasNext() && found == 0){
             Material material = it.next();
 
-            if(material.getName().equalsIgnoreCase(name)){
+            if(material.getTitle().equalsIgnoreCase(name)){
                 it.remove();
                 System.out.println("Material removed.");
                 found = 1;
             }
         }
         if(found == 0)
-            System.out.prinln("Material not found.");
+            System.out.println("Material not found.");
     }
 
     public void removeUser(String name){
@@ -85,7 +87,7 @@ public class Library {
         while(it.hasNext() && found == 0){
             Material material = it.next();
 
-            if(material.getName().equalsIgnoreCase(name)){
+            if(material.getTitle().equalsIgnoreCase(name)){
                 found = 1;
 
                 System.out.println("Title: " + material.getTitle());
@@ -93,17 +95,20 @@ public class Library {
                 System.out.println("Quantity: " + material.getQuantity());
 
                 if(material instanceof Book){
+                    Book book = (Book) material;
                     System.out.println("Type: Book");
                     System.out.println("Genre: " + book.getGenre());
                 }
                 else if(material instanceof ComicBook){
+                    ComicBook comicbook = (ComicBook) material;
                     System.out.println("Type: Comic book");
-                    System.out.println("Genre: " + comicbook.getGenre());
+                    System.out.println("Is colored? " + (comicbook.getColored() ? "yes" : "no"));                
+                }
+                else if(material instanceof Magazine){
+                    System.out.println("Type: Magazine");
                 }
             }
         }
-
-        
     }
 
     public void consultUser(String name){
@@ -120,10 +125,12 @@ public class Library {
                 System.out.println("Email: " + user.getEmail());
 
                 if(user instanceof Student){
+                    Student student = (Student) user;
                     System.out.println("Role: Student");
                     System.out.println("Registration: " + student.getRegistration());
                 }
                 else if(user instanceof Professor){
+                    Professor professor = (Professor) user;
                     System.out.println("Role: Student");
                     System.out.println("Department: " + professor.getDepartment());
                 }
