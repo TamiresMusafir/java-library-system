@@ -20,7 +20,7 @@ public class Main{
             System.out.println("5. Add User");
             System.out.println("6. View Users");
             System.out.println("7. Remove User");
-            System.out.println("8. Consult Material");
+            System.out.println("8. Consult User");
             System.out.println("9. Exit");
             System.out.println("Type an option:");
             op = scanner.nextInt();
